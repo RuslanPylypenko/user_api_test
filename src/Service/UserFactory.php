@@ -18,7 +18,7 @@ final readonly class UserFactory
         string $phone,
         string $password,
         string $confirmation,
-        UserRole $role = UserRole::User
+        UserRole $role = UserRole::USER
     ): User {
         return new User(
             $login,

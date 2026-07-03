@@ -4,6 +4,6 @@ namespace App\Enum;
 
 enum UserRole: string
 {
-    case Root = 'root';
-    case User = 'user';
+    case ROOT = 'root';
+    case USER = 'user';
 }
