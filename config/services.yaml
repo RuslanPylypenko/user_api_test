@@ -19,5 +19,10 @@ services:
     App\:
         resource: '../src/'
 
+    Symfony\Component\PasswordHasher\Hasher\NativePasswordHasher:
+        arguments:
+            $algorithm: 'argon2i'
+    Symfony\Component\PasswordHasher\PasswordHasherInterface: '@Symfony\Component\PasswordHasher\Hasher\NativePasswordHasher'
+
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
