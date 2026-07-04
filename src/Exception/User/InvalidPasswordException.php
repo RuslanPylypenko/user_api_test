@@ -13,4 +13,9 @@ final class InvalidPasswordException extends InvalidValueObjectException
     {
         return new self(sprintf('Password cannot be shorter than %d characters.', $minLength));
     }
+
+    public static function tooLong(int $maxLength): self
+    {
+        return new self(sprintf('Password cannot be longer than %d characters.', $maxLength));
+    }
 }

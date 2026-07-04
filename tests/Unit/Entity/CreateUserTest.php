@@ -36,6 +36,18 @@ final class CreateUserTest extends TestCase
     }
 
     #[Test]
+    public function testItWorksWithShortLoginAndPhone(): void
+    {
+        $user = (new UserBuilder())
+            ->withLogin('short')
+            ->withPhone('123')
+            ->build();
+
+        self::assertSame('short', $user->getLogin()->value());
+        self::assertSame('123', $user->getPhone()->value());
+    }
+
+    #[Test]
     public function testItFailsToReadIdBeforePersist(): void
     {
         $user = (new UserBuilder())->build();
@@ -58,8 +70,8 @@ final class CreateUserTest extends TestCase
     /** @return mixed[] */
     public static function failsProvider(): iterable
     {
-        yield 'short login' => [
-            (new UserBuilder())->withLogin('short'),
+        yield 'empty login' => [
+            (new UserBuilder())->withLogin('   '),
             InvalidLoginException::class,
         ];
 
@@ -68,8 +80,8 @@ final class CreateUserTest extends TestCase
             InvalidLoginException::class,
         ];
 
-        yield 'short phone' => [
-            (new UserBuilder())->withPhone('123'),
+        yield 'empty phone' => [
+            (new UserBuilder())->withPhone('phone'),
             InvalidPhoneException::class,
         ];
 
@@ -80,6 +92,11 @@ final class CreateUserTest extends TestCase
 
         yield 'short password' => [
             (new UserBuilder())->withPassword('12345'),
+            InvalidPasswordException::class,
+        ];
+
+        yield 'long password' => [
+            (new UserBuilder())->withPassword('123456789'),
             InvalidPasswordException::class,
         ];
 

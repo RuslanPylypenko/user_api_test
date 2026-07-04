@@ -14,7 +14,7 @@ final class PasswordHasherStub implements PasswordHasherInterface
     {
         return match ($plainPassword) {
             'secret1' => self::SECRET1_HASH,
-            'new-password' => self::NEW_PASSWORD_HASH,
+            'newpwd' => self::NEW_PASSWORD_HASH,
             default => throw new LogicException(sprintf('Unknown test password "%s".', $plainPassword)),
         };
     }
@@ -23,7 +23,7 @@ final class PasswordHasherStub implements PasswordHasherInterface
     {
         return match ($plainPassword) {
             'secret1' => self::SECRET1_HASH === $hashedPassword,
-            'new-password' => self::NEW_PASSWORD_HASH === $hashedPassword,
+            'newpwd' => self::NEW_PASSWORD_HASH === $hashedPassword,
             default => false,
         };
     }

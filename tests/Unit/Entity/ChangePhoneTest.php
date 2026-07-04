@@ -35,7 +35,7 @@ final class ChangePhoneTest extends TestCase
     /** @return mixed[] */
     public static function failsProvider(): iterable
     {
-        yield 'less digits' => ['1234567'];
+        yield 'empty' => ['phone'];
         yield 'more digits' => ['123456789'];
     }
 }

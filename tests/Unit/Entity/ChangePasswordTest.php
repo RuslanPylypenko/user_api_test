@@ -21,12 +21,12 @@ final class ChangePasswordTest extends TestCase
         $user = $builder->build();
         $oldHash = $user->getPasswordHash();
 
-        $user->changePassword($hasher, 'secret1', 'new-password', 'new-password');
+        $user->changePassword($hasher, 'secret1', 'newpwd', 'newpwd');
 
         self::assertNotSame($oldHash, $user->getPasswordHash());
         self::assertSame(PasswordHasherStub::NEW_PASSWORD_HASH, $user->getPasswordHash());
 
-        UserPassword::fromHash($hasher, $user->getPasswordHash())->verify('new-password');
+        UserPassword::fromHash($hasher, $user->getPasswordHash())->verify('newpwd');
     }
 
     #[Test]
@@ -57,15 +57,15 @@ final class ChangePasswordTest extends TestCase
     {
         yield 'wrong current password' => [
             'wrong-password',
-            'new-password',
-            'new-password',
+            'newpwd',
+            'newpwd',
             WrongPasswordException::class,
         ];
 
         yield 'confirmation mismatch' => [
             'secret1',
-            'new-password',
-            'another-password',
+            'newpwd',
+            'another',
             PasswordConfirmationDoesNotMatchException::class,
         ];
     }

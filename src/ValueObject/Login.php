@@ -6,7 +6,7 @@ use App\Exception\User\InvalidLoginException;
 
 final readonly class Login
 {
-    private const LENGTH = 8;
+    private const MAX_LENGTH = 8;
 
     private function __construct(private string $value)
     {
@@ -16,8 +16,12 @@ final readonly class Login
     {
         $value = trim($value);
 
-        if (self::LENGTH !== mb_strlen($value)) {
-            throw InvalidLoginException::invalidLength(self::LENGTH);
+        if ('' === $value) {
+            throw InvalidLoginException::empty();
+        }
+
+        if (self::MAX_LENGTH < mb_strlen($value)) {
+            throw InvalidLoginException::tooLong(self::MAX_LENGTH);
         }
 
         return new self($value);

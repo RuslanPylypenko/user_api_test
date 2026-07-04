@@ -4,8 +4,13 @@ namespace App\Exception\User;
 
 final class InvalidLoginException extends InvalidValueObjectException
 {
-    public static function invalidLength(int $expectedLength): self
+    public static function empty(): self
     {
-        return new self(sprintf('Login must be exactly %d characters long.', $expectedLength));
+        return new self('Login cannot be empty.');
+    }
+
+    public static function tooLong(int $maxLength): self
+    {
+        return new self(sprintf('Login cannot be longer than %d characters.', $maxLength));
     }
 }

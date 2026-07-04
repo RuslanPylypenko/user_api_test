@@ -16,9 +16,9 @@ final class ChangeLoginTest extends TestCase
     {
         $user = (new UserBuilder())->build();
 
-        $user->changeLogin(Login::create('newlogin'));
+        $user->changeLogin(Login::create('new'));
 
-        self::assertSame('newlogin', $user->getLogin()->value());
+        self::assertSame('new', $user->getLogin()->value());
     }
 
     #[Test]
@@ -35,7 +35,7 @@ final class ChangeLoginTest extends TestCase
     /** @return mixed[] */
     public static function failsProvider(): iterable
     {
-        yield 'less characters' => ['short'];
+        yield 'empty' => ['   '];
         yield 'more characters' => ['longlogin'];
     }
 }

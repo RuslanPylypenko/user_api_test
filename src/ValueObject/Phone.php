@@ -6,7 +6,7 @@ use App\Exception\User\InvalidPhoneException;
 
 final readonly class Phone
 {
-    private const LENGTH = 8;
+    private const MAX_LENGTH = 8;
 
     private function __construct(private string $value)
     {
@@ -16,8 +16,12 @@ final readonly class Phone
     {
         $value = preg_replace('/\D+/', '', $value) ?? '';
 
-        if (self::LENGTH !== strlen($value)) {
-            throw InvalidPhoneException::invalidLength(self::LENGTH);
+        if ('' === $value) {
+            throw InvalidPhoneException::empty();
+        }
+
+        if (self::MAX_LENGTH < strlen($value)) {
+            throw InvalidPhoneException::tooLong(self::MAX_LENGTH);
         }
 
         return new self($value);

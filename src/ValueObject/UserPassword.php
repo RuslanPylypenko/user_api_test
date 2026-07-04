@@ -10,6 +10,7 @@ use Symfony\Component\PasswordHasher\PasswordHasherInterface;
 final readonly class UserPassword
 {
     private const MIN_LENGTH = 6;
+    private const MAX_LENGTH = 8;
 
     private function __construct(
         private PasswordHasherInterface $hasher,
@@ -22,8 +23,18 @@ final readonly class UserPassword
         string $value,
         string $confirmation,
     ): self {
-        if (self::MIN_LENGTH > mb_strlen(trim($value))) {
+        $length = mb_strlen(trim($value));
+
+        if (0 === $length) {
+            throw InvalidPasswordException::empty();
+        }
+
+        if (self::MIN_LENGTH > $length) {
             throw InvalidPasswordException::tooShort(self::MIN_LENGTH);
+        }
+
+        if (self::MAX_LENGTH < $length) {
+            throw InvalidPasswordException::tooLong(self::MAX_LENGTH);
         }
 
         if ($value !== $confirmation) {
