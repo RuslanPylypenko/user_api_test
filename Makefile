@@ -1,4 +1,4 @@
-.PHONY: init up down composer-install create-user wait-db reset-db migrate unit-test
+.PHONY: init up down composer-install create-user wait-db reset-db migrate dump-db unit-test
 
 init:
 	docker compose down -v
@@ -30,6 +30,10 @@ reset-db:
 
 migrate:
 	docker compose exec php php bin/console doctrine:migrations:migrate --no-interaction
+
+dump-db:
+	mkdir -p var/dumps
+	docker compose exec mysql sh -c 'mysqldump -uroot -p"$${MYSQL_ROOT_PASSWORD}" "$${MYSQL_DATABASE}"' > var/dumps/users_api.sql
 
 unit-test:
 	docker compose exec php php bin/phpunit
