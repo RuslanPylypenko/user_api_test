@@ -22,7 +22,9 @@ final class Version20260703161000 extends AbstractMigration
             phone VARCHAR(8) NOT NULL,
             pass VARCHAR(96) NOT NULL,
             role VARCHAR(255) NOT NULL,
+            api_token_hash VARCHAR(64) NOT NULL,
             UNIQUE INDEX uniq_users_login (login),
+            UNIQUE INDEX uniq_users_api_token_hash (api_token_hash),
             PRIMARY KEY(id)
         ) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB');
     }

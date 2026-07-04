@@ -3,10 +3,10 @@
 namespace App\Tests\Unit\Entity;
 
 use App\Enum\UserRole;
-use App\Exception\InvalidLoginException;
-use App\Exception\InvalidPasswordException;
-use App\Exception\InvalidPhoneException;
-use App\Exception\PasswordConfirmationDoesNotMatchException;
+use App\Exception\User\InvalidLoginException;
+use App\Exception\User\InvalidPasswordException;
+use App\Exception\User\InvalidPhoneException;
+use App\Exception\User\PasswordConfirmationDoesNotMatchException;
 use App\Tests\Unit\Stub\PasswordHasherStub;
 use App\Tests\Unit\Entity\Builder\UserBuilder;
 use App\ValueObject\UserPassword;

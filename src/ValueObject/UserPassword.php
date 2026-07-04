@@ -2,9 +2,9 @@
 
 namespace App\ValueObject;
 
-use App\Exception\InvalidPasswordException;
-use App\Exception\PasswordConfirmationDoesNotMatchException;
-use App\Exception\WrongPasswordException;
+use App\Exception\User\InvalidPasswordException;
+use App\Exception\User\PasswordConfirmationDoesNotMatchException;
+use App\Exception\User\WrongPasswordException;
 use Symfony\Component\PasswordHasher\PasswordHasherInterface;
 
 final readonly class UserPassword

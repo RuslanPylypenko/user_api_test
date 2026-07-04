@@ -2,7 +2,7 @@
 
 namespace App\ValueObject;
 
-use App\Exception\InvalidLoginException;
+use App\Exception\User\InvalidLoginException;
 
 final readonly class Login
 {

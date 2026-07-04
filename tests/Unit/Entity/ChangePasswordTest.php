@@ -2,8 +2,8 @@
 
 namespace App\Tests\Unit\Entity;
 
-use App\Exception\PasswordConfirmationDoesNotMatchException;
-use App\Exception\WrongPasswordException;
+use App\Exception\User\PasswordConfirmationDoesNotMatchException;
+use App\Exception\User\WrongPasswordException;
 use App\Tests\Unit\Stub\PasswordHasherStub;
 use App\Tests\Unit\Entity\Builder\UserBuilder;
 use App\ValueObject\UserPassword;

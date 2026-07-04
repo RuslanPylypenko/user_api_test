@@ -4,6 +4,7 @@ namespace App\Service;
 
 use App\Entity\User;
 use App\Enum\UserRole;
+use App\ValueObject\ApiToken;
 use App\ValueObject\UserPassword;
 use Symfony\Component\PasswordHasher\PasswordHasherInterface;
 
@@ -25,6 +26,7 @@ final readonly class UserFactory
             $phone,
             UserPassword::create($this->passwordHasher, $password, $confirmation),
             $role,
+            ApiToken::generate()->hash(),
         );
     }
 }

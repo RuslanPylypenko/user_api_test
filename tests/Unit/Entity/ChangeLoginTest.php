@@ -2,7 +2,7 @@
 
 namespace App\Tests\Unit\Entity;
 
-use App\Exception\InvalidLoginException;
+use App\Exception\User\InvalidLoginException;
 use App\Tests\Unit\Entity\Builder\UserBuilder;
 use App\ValueObject\Login;
 use PHPUnit\Framework\Attributes\DataProvider;

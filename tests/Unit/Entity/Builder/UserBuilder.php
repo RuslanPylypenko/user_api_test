@@ -5,6 +5,7 @@ namespace App\Tests\Unit\Entity\Builder;
 use App\Entity\User;
 use App\Enum\UserRole;
 use App\Tests\Unit\Stub\PasswordHasherStub;
+use App\ValueObject\ApiToken;
 use App\ValueObject\UserPassword;
 
 final class UserBuilder
@@ -65,6 +66,7 @@ final class UserBuilder
             $this->phone,
             UserPassword::create($hasher, $this->password, $this->confirmation),
             $this->role,
+            ApiToken::create('test-api-token')->hash(),
         );
     }
 

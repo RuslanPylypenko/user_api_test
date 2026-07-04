@@ -2,7 +2,7 @@
 
 namespace App\Tests\Unit\Entity;
 
-use App\Exception\InvalidPhoneException;
+use App\Exception\User\InvalidPhoneException;
 use App\Tests\Unit\Entity\Builder\UserBuilder;
 use App\ValueObject\Phone;
 use PHPUnit\Framework\Attributes\DataProvider;

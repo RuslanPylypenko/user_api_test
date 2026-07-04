@@ -2,7 +2,7 @@
 
 namespace App\ValueObject;
 
-use App\Exception\InvalidPhoneException;
+use App\Exception\User\InvalidPhoneException;
 
 final readonly class Phone
 {

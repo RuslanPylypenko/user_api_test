@@ -1,0 +1,20 @@
+security:
+    firewalls:
+        dev:
+            pattern: ^/(_profiler|_wdt|assets|build)/
+            security: false
+        api:
+            pattern: ^/v1/api/
+            stateless: true
+            custom_authenticators:
+                - App\Http\Security\BearerTokenAuthenticator
+
+    access_control:
+        - { path: ^/v1/api/login$, roles: PUBLIC_ACCESS }
+        - { path: ^/v1/api/, roles: IS_AUTHENTICATED_FULLY }
+
+when@test:
+    security:
+        firewalls:
+            api:
+                stateless: true
