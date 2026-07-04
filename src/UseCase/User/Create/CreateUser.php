@@ -20,7 +20,7 @@ final readonly class CreateUser
     ) {
     }
 
-    public function execute(CreateUserInput $input): CreateUserResult
+    public function execute(CreateUserInput $input): User
     {
         $login = Login::create($input->login);
 
@@ -41,6 +41,6 @@ final readonly class CreateUser
         $this->entityManager->persist($user);
         $this->entityManager->flush();
 
-        return new CreateUserResult($user);
+        return $user;
     }
 }

@@ -42,7 +42,7 @@ final class CreateUserCommand extends Command
         [$password, $confirmation] = $this->askPassword($io, $input, $output);
 
         try {
-            $result = $this->createUser->execute(new CreateUserInput(
+            $user = $this->createUser->execute(new CreateUserInput(
                 login: $login,
                 phone: $phone,
                 password: $password,
@@ -55,7 +55,7 @@ final class CreateUserCommand extends Command
             return Command::FAILURE;
         }
 
-        $io->success(sprintf('User "%s" created.', $result->user->getLogin()->value()));
+        $io->success(sprintf('User "%s" created.', $user->getLogin()->value()));
 
         return Command::SUCCESS;
     }

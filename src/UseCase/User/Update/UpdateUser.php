@@ -4,7 +4,6 @@ namespace App\UseCase\User\Update;
 
 use App\Entity\User;
 use App\Exception\User\UserAlreadyExistsException;
-use App\Exception\User\UserNotFoundException;
 use App\Repository\UserRepository;
 use App\ValueObject\Login;
 use App\ValueObject\Phone;
@@ -20,11 +19,11 @@ final readonly class UpdateUser
 
     public function execute(UpdateUserInput $input): User
     {
-        $user = $this->findUser($input->userId);
+        $user = $this->users->getById($input->userId);
         $login = Login::create($input->login);
         $existingUser = $this->users->findOneByLogin($login);
 
-        if (null !== $existingUser && $existingUser !== $user) {
+        if (null !== $existingUser && $existingUser->getId() !== $user->getId()) {
             throw UserAlreadyExistsException::withLogin($login);
         }
 
@@ -33,17 +32,6 @@ final readonly class UpdateUser
         $user->changeRole($input->role);
 
         $this->entityManager->flush();
-
-        return $user;
-    }
-
-    private function findUser(int $userId): User
-    {
-        $user = $this->users->find($userId);
-
-        if (!$user instanceof User) {
-            throw UserNotFoundException::withId($userId);
-        }
 
         return $user;
     }

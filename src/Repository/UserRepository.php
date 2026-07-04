@@ -28,7 +28,7 @@ final class UserRepository extends ServiceEntityRepository
         return $this->findOneBy(['apiTokenHash' => $apiTokenHash]);
     }
 
-    public function get(int $id): User
+    public function getById(int $id): User
     {
         $user = $this->find($id);
 

@@ -2,8 +2,6 @@
 
 namespace App\UseCase\User\Delete;
 
-use App\Entity\User;
-use App\Exception\User\UserNotFoundException;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -15,13 +13,9 @@ final readonly class DeleteUser
     ) {
     }
 
-    public function execute(int $userId): void
+    public function execute(DeleteUserInput $input): void
     {
-        $user = $this->users->find($userId);
-
-        if (!$user instanceof User) {
-            throw UserNotFoundException::withId($userId);
-        }
+        $user = $this->users->getById($input->userId);
 
         $this->entityManager->remove($user);
         $this->entityManager->flush();

@@ -13,6 +13,7 @@ use App\UseCase\User\ChangePassword\ChangeUserPasswordInput;
 use App\UseCase\User\Create\CreateUser;
 use App\UseCase\User\Create\CreateUserInput;
 use App\UseCase\User\Delete\DeleteUser;
+use App\UseCase\User\Delete\DeleteUserInput;
 use App\UseCase\User\Update\UpdateUser;
 use App\UseCase\User\Update\UpdateUserInput;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -31,7 +32,7 @@ final class UserController extends AbstractController
     ): JsonResponse {
         $this->denyAccessUnlessGranted(UserVoter::CREATE);
 
-        $result = $createUser->execute(new CreateUserInput(
+        $user = $createUser->execute(new CreateUserInput(
             login: $request->login(),
             phone: $request->phone(),
             password: $request->password(),
@@ -40,7 +41,7 @@ final class UserController extends AbstractController
         ));
 
         return $this->json(
-            data: UserResponseDTO::fromUser($result->user)->toArray(),
+            data: UserResponseDTO::fromUser($user)->toArray(),
             status: JsonResponse::HTTP_CREATED,
         );
     }
@@ -98,7 +99,7 @@ final class UserController extends AbstractController
     ): JsonResponse {
         $this->denyAccessUnlessGranted(UserVoter::DELETE, $user);
 
-        $deleteUser->execute($user->getId());
+        $deleteUser->execute(new DeleteUserInput($user->getId()));
 
         return $this->json(null, JsonResponse::HTTP_NO_CONTENT);
     }
