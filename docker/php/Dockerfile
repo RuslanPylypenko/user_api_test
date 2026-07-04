@@ -19,8 +19,10 @@ RUN apk add --no-cache \
         zip
 
 COPY docker/php/opcache.ini $PHP_INI_DIR/conf.d/opcache.ini
+COPY docker/wait-for-it.sh /usr/local/bin/wait-for-it
 
-RUN addgroup -g ${APP_GID} app \
+RUN chmod +x /usr/local/bin/wait-for-it \
+    && addgroup -g ${APP_GID} app \
     && adduser -D -u ${APP_UID} -G app app \
     && sed -i 's/^user = .*/user = app/' /usr/local/etc/php-fpm.d/www.conf \
     && sed -i 's/^group = .*/group = app/' /usr/local/etc/php-fpm.d/www.conf \
