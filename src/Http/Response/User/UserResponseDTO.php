@@ -7,7 +7,7 @@ use App\Entity\User;
 final readonly class UserResponseDTO
 {
     private function __construct(
-        private ?int $id,
+        private int $id,
         private string $login,
         private string $phone,
         private string $role,
@@ -24,7 +24,7 @@ final readonly class UserResponseDTO
         );
     }
 
-    /** @return array{id: int|null, login: string, phone: string, role: string} */
+    /** @return array{id: int, login: string, phone: string, role: string} */
     public function toArray(): array
     {
         return [

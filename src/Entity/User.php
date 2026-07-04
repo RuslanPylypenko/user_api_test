@@ -11,6 +11,7 @@ use App\ValueObject\Login;
 use App\ValueObject\Phone;
 use App\ValueObject\UserPassword;
 use Doctrine\ORM\Mapping as ORM;
+use LogicException;
 use Symfony\Component\PasswordHasher\PasswordHasherInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
@@ -53,8 +54,12 @@ class User implements UserInterface
         $this->apiTokenHash = $apiTokenHash;
     }
 
-    public function getId(): ?int
+    public function getId(): int
     {
+        if (null === $this->id) {
+            throw new LogicException('User id is not initialized.');
+        }
+
         return $this->id;
     }
 

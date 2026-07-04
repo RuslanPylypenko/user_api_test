@@ -10,6 +10,7 @@ use App\Exception\User\PasswordConfirmationDoesNotMatchException;
 use App\Tests\Unit\Stub\PasswordHasherStub;
 use App\Tests\Unit\Entity\Builder\UserBuilder;
 use App\ValueObject\UserPassword;
+use LogicException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -26,13 +27,23 @@ final class CreateUserTest extends TestCase
 
         $user = $builder->build();
 
-        self::assertNull($user->getId());
         self::assertSame('abcdefgh', $user->getLogin()->value());
         self::assertSame('12345678', $user->getPhone()->value());
         self::assertSame(UserRole::ROOT, $user->getRole());
         self::assertSame(PasswordHasherStub::SECRET1_HASH, $user->getPasswordHash());
 
         UserPassword::fromHash($builder->getHasher(), $user->getPasswordHash())->verify('secret1');
+    }
+
+    #[Test]
+    public function testItFailsToReadIdBeforePersist(): void
+    {
+        $user = (new UserBuilder())->build();
+
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage('User id is not initialized.');
+
+        $user->getId();
     }
 
     #[Test]

@@ -2,11 +2,11 @@
 
 namespace App\Http\Controller;
 
+use App\Entity\User;
 use App\Http\Request\User\ChangeUserPasswordRequest;
 use App\Http\Request\User\CreateUserRequest;
 use App\Http\Request\User\UpdateUserRequest;
 use App\Http\Response\User\UserResponseDTO;
-use App\Repository\UserRepository;
 use App\Security\Voter\UserVoter;
 use App\UseCase\User\ChangePassword\ChangeUserPassword;
 use App\UseCase\User\ChangePassword\ChangeUserPasswordInput;
@@ -46,9 +46,8 @@ final class UserController extends AbstractController
     }
 
     #[Route('/{id<\d+>}', methods: ['GET'])]
-    public function show(int $id, UserRepository $users): JsonResponse
+    public function show(User $user): JsonResponse
     {
-        $user = $users->get($id);
         $this->denyAccessUnlessGranted(UserVoter::VIEW, $user);
 
         return $this->json(UserResponseDTO::fromUser($user)->toArray());
@@ -56,53 +55,50 @@ final class UserController extends AbstractController
 
     #[Route('/{id<\d+>}', methods: ['PATCH'])]
     public function update(
-        int $id,
+        User $user,
         #[MapRequestPayload(validationFailedStatusCode: JsonResponse::HTTP_BAD_REQUEST)]
         UpdateUserRequest $request,
-        UpdateUser $updateUser,
-        UserRepository $users
+        UpdateUser $updateUser
     ): JsonResponse {
-        $targetUser = $users->get($id);
-        $this->denyAccessUnlessGranted(UserVoter::UPDATE, $targetUser);
+        $this->denyAccessUnlessGranted(UserVoter::UPDATE, $user);
 
-        $user = $updateUser->execute(new UpdateUserInput(
-            userId: $id,
+        $updatedUser = $updateUser->execute(new UpdateUserInput(
+            userId: $user->getId(),
             login: $request->login(),
             phone: $request->phone(),
             role: $request->role(),
         ));
 
-        return $this->json(UserResponseDTO::fromUser($user)->toArray());
+        return $this->json(UserResponseDTO::fromUser($updatedUser)->toArray());
     }
 
     #[Route('/{id<\d+>}/password', methods: ['PATCH'])]
     public function changePassword(
-        int $id,
+        User $user,
         #[MapRequestPayload(validationFailedStatusCode: JsonResponse::HTTP_BAD_REQUEST)]
         ChangeUserPasswordRequest $request,
-        ChangeUserPassword $changeUserPassword,
-        UserRepository $users
+        ChangeUserPassword $changeUserPassword
     ): JsonResponse {
-        $targetUser = $users->get($id);
-        $this->denyAccessUnlessGranted(UserVoter::UPDATE, $targetUser);
+        $this->denyAccessUnlessGranted(UserVoter::UPDATE, $user);
 
-        $user = $changeUserPassword->execute(new ChangeUserPasswordInput(
-            userId: $id,
+        $updatedUser = $changeUserPassword->execute(new ChangeUserPasswordInput(
+            userId: $user->getId(),
             currentPassword: $request->currentPassword(),
             newPassword: $request->newPassword(),
             confirmation: $request->confirmation(),
         ));
 
-        return $this->json(UserResponseDTO::fromUser($user)->toArray());
+        return $this->json(UserResponseDTO::fromUser($updatedUser)->toArray());
     }
 
     #[Route('/{id<\d+>}', methods: ['DELETE'])]
-    public function delete(int $id, DeleteUser $deleteUser, UserRepository $users): JsonResponse
-    {
-        $targetUser = $users->get($id);
-        $this->denyAccessUnlessGranted(UserVoter::DELETE, $targetUser);
+    public function delete(
+        User $user,
+        DeleteUser $deleteUser
+    ): JsonResponse {
+        $this->denyAccessUnlessGranted(UserVoter::DELETE, $user);
 
-        $deleteUser->execute($id);
+        $deleteUser->execute($user->getId());
 
         return $this->json(null, JsonResponse::HTTP_NO_CONTENT);
     }

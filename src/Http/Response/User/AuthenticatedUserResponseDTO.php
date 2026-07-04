@@ -17,7 +17,7 @@ final readonly class AuthenticatedUserResponseDTO
         return new self(UserResponseDTO::fromUser($user), $apiToken);
     }
 
-    /** @return array{id: int|null, login: string, phone: string, role: string, apiToken: string} */
+    /** @return array{id: int, login: string, phone: string, role: string, apiToken: string} */
     public function toArray(): array
     {
         return $this->user->toArray() + ['apiToken' => $this->apiToken];
