@@ -39,8 +39,7 @@ final class UserVoter extends Voter
         }
 
         return match ($attribute) {
-            self::VIEW => true,
-            self::UPDATE => $subject instanceof User && $actor->isSameUser($subject),
+            self::VIEW, self::UPDATE => $subject instanceof User && $actor->isSameUser($subject),
             self::CREATE,
             self::DELETE => false,
             default => false,
